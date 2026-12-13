@@ -47,3 +47,5 @@ The ammount of vulnerabilities suggest a high exposure, queries for the attack v
 Operational impact depends greatly on the context of the application, regardless 42 critical vulnerabilities at OS level may lead to notable operational impact.
 
 ## Propose remediation or documented exceptions.
+
+The most straightforwards remediation would be to update dependencies with a **Status** of "fixed" to the version listed on the **FixedVersion** field, on the cases where updating proves to be imposible due to the **Status** being "affected" or because the updated version is incompatible an execption could be made depending on the case or external security messaures could be implemented.
