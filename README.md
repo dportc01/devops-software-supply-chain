@@ -39,3 +39,11 @@ Finally on the **gobinary** section 7 vulnerabilities where found:
 The affected version can be found the field **InstalledVersion**.
 
 ## Assess reachability, exposure and operational impact.
+
+Most of the vulnerabilities are found at an os level, so the reachibility were one of these be exploited is probably high, when performing a serach using VSCode when can find 57 results under the "/S:C/" string query, meaing the scope some vulnerabilities is changed, being it possible to affect other components past the originaly affected componentes, using parameters from CVSS v4 "/SC:H/SI:H/" the same vulnerability was found across 7 different instances. Also the relation of vulnerabilities (3296) to dependencies (690) seems to sugest that most of the depdendencies are compromised or that vulnerability is realy comon on our enviroment leading to high reachability.
+
+The ammount of vulnerabilities suggest a high exposure, queries for the attack vector "/AV:N/" yield an ammount of 652 coincidences altough this ammount is unnacurate due to both CVSS v4 and v3 including it and due to same reports from different vendors, still this guarantes that some of the vulnerabilities risk network esposure.
+
+Operational impact depends greatly on the context of the application, regardless 42 critical vulnerabilities at OS level may lead to notable operational impact.
+
+## Propose remediation or documented exceptions.
