@@ -14,7 +14,7 @@ On the **gobinary** section, the direct package `stdlib@v1.27.3` can be distingu
 
 The scan result of **ros:lyrical-ros-base** performed by trivity is inside `trivity-reports.json`, generated on **13/12/2026** using:
 
-```
+```Shell
 trivy image --format json --output trivy-report.json ros:lyrical-ros-base
 ```
 
@@ -49,3 +49,38 @@ Operational impact depends greatly on the context of the application, regardless
 ## Propose remediation or documented exceptions.
 
 The most straightforwards remediation would be to update dependencies with a **Status** of "fixed" to the version listed on the **FixedVersion** field, on the cases where updating proves to be imposible due to the **Status** being "affected" or because the updated version is incompatible an execption could be made depending on the case or external security messaures could be implemented.
+
+# Task 2: Generate an SBOM
+
+## Generate a machine-readable CycloneDX or SPDX inventory.
+
+For this part I made an image `src/Dockerfile`, tagged as **matrix-multiplication** and generated its SBOM trough:
+
+```Shell
+syft matrix-multiplication -o cyclonedx-json > sbom.json
+```
+
+Results on `sbom.json`.
+
+## Identify names, versions, licenses and dependency relationships where available.
+
+Names can be identified on `sbom.json` on the **name** filed, in an similar way the rest can be indentified on the fields with similar names: **version**, **licenses** and **dependencies** or **dependsOn**
+
+## Compare source and container inventories.
+
+To compare to the source, I generated it's SBOM.
+
+```Shell
+syft dir:./src/ -o cyclonedx-json > source-sbom.json
+```
+
+Results on `source-sbom.json`.
+
+Afterwards I generated a .tsv file containen the components name and version of both.
+
+```Shell
+jq -r '.components[]? | [.name,.version] | @tsv' source-sbom.json | sort -u > source.tsv
+jq -r '.components[]? | [.name,.version] | @tsv' sbom.json | sort -u > image.tsv
+```
+
+`source.tvs` corresponds with the source and `image.tsv` corresponds with the container. Finally I calculated the difference using the **diff** utility, the result can be viewed on `diff.txt`.
